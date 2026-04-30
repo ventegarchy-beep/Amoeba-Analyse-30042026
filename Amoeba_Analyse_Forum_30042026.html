@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amoeba (ALMIB) — Analyse 30/04/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#04060f;--surface:#080c18;--surface2:#0d1226;--border:#131a30;
+    --heading:#eef0ff;--text:#b8bde0;--sub:#6872a8;
+    --green:#34d399;--red:#f87171;--yellow:#fbbf24;--orange:#fb923c;
+    --blue:#38bdf8;--purple:#c084fc;--indigo:#818cf8;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;font-size:15px;line-height:1.65}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 60px}
+
+  .hero{position:relative;padding:52px 36px 44px;border-bottom:1px solid var(--border);overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 40%,rgba(52,211,153,0.08) 0%,transparent 70%);pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(52,211,153,0.10);border:1px solid rgba(52,211,153,0.3);border-radius:20px;padding:4px 16px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--green);text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:2.8rem;font-weight:700;color:var(--heading);letter-spacing:-.02em;line-height:1.1;margin-bottom:4px}
+  h1 span{color:var(--green)}
+  .hero-ct{font-size:13px;color:var(--sub);margin-bottom:14px;padding:6px 0;border-bottom:1px solid var(--border)}
+  .hero-ct strong{color:var(--text)}
+  .tagline{font-size:1.05rem;color:var(--sub);font-style:italic;margin-bottom:22px;max-width:700px}
+  .course-line{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--heading);display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .dn-b{font-size:1rem;padding:4px 12px;border-radius:8px;background:rgba(248,113,113,0.12);color:var(--red);border:1px solid rgba(248,113,113,0.22)}
+  .hmeta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--sub)}
+  .hmeta strong{color:var(--text)}
+  .npc{font-size:11px;color:#4a5080;font-style:italic;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+
+  /* AUTORISATION URGENCE BOX */
+  .urg-box{background:rgba(52,211,153,0.08);border:2px solid rgba(52,211,153,0.4);border-radius:12px;padding:16px 20px;margin-top:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .urg-big{font-family:'JetBrains Mono',monospace;font-size:1.8rem;font-weight:700;color:var(--green);flex-shrink:0;line-height:1}
+  .urg-sub{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--sub);margin-top:3px}
+  .urg-txt{font-size:13.5px;color:#a7f3d0;line-height:1.6}
+  .urg-txt strong{color:var(--green)}
+
+  /* STRIP */
+  .cat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  .cs{border-radius:10px;padding:14px 16px;border:1px solid;text-align:center}
+  .cs.g{background:rgba(52,211,153,0.07);border-color:rgba(52,211,153,0.25)}
+  .cs.y{background:rgba(251,191,36,0.07);border-color:rgba(251,191,36,0.25)}
+  .cs.r{background:rgba(248,113,113,0.07);border-color:rgba(248,113,113,0.25)}
+  .csl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+  .cs.g .csl{color:var(--green)}.cs.y .csl{color:var(--yellow)}.cs.r .csl{color:var(--red)}
+  .csv{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700}
+  .cs.g .csv{color:var(--green)}.cs.y .csv{color:var(--yellow)}.cs.r .csv{color:var(--red)}
+  .css2{font-size:11px;margin-top:4px;color:var(--sub)}
+
+  section{margin-top:42px}
+  .stitle{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .stitle::after{content:'';flex:1;height:1px;background:var(--border)}
+
+  .alert{display:flex;gap:12px;padding:14px 18px;border-radius:10px;margin-bottom:10px;border-left:3px solid;font-size:14px}
+  .alert .ico{font-size:1rem;flex-shrink:0;margin-top:1px}
+  .alert strong{display:block;font-size:12.5px;font-weight:700;margin-bottom:3px}
+  .ag{background:rgba(52,211,153,0.07);border-color:var(--green);color:#a7f3d0}.ag strong{color:var(--green)}
+  .aw{background:rgba(251,191,36,0.07);border-color:var(--yellow);color:#fde68a}.aw strong{color:var(--yellow)}
+  .ar{background:rgba(248,113,113,0.07);border-color:var(--red);color:#fecaca}.ar strong{color:var(--red)}
+  .ab{background:rgba(56,189,248,0.07);border-color:var(--blue);color:#bae6fd}.ab strong{color:var(--blue)}
+  .ai{background:rgba(129,140,248,0.07);border-color:var(--indigo);color:#c7d2fe}.ai strong{color:var(--indigo)}
+
+  .kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 14px 14px}
+  .kl{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .kv{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--heading);line-height:1}
+  .kd{font-size:11px;margin-top:5px}
+  .ku{color:var(--green)}.kdn{color:var(--red)}.kn{color:var(--sub)}.kw{color:var(--yellow)}.ki{color:var(--indigo)}.kb{color:var(--blue)}
+  .ks{font-size:11px;color:var(--sub);margin-top:3px}
+
+  /* RÉGIONS TABLE */
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{background:var(--surface2);color:var(--sub);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:9px 14px;text-align:left;border-bottom:1px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid rgba(19,26,48,0.6);color:var(--text);vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  .dt{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:12px}
+  .dt td{color:#6872a8}
+
+  /* FINANCES BOX */
+  .fin-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-top:14px;position:relative;overflow:hidden}
+  .fin-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--yellow),var(--red))}
+  .fin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+  .fk{background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:14px;text-align:center}
+  .fkl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .fkv{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700}
+  .fkv.g{color:var(--green)}.fkv.r{color:var(--red)}.fkv.y{color:var(--yellow)}
+  .fks{font-size:11.5px;color:#6872a8;margin-top:4px}
+
+  /* FIBONACCI */
+  .fw{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:12px}
+  .fw h3{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:6px}
+  .fw p{font-size:13px;color:var(--sub);margin-bottom:16px}
+  .fib-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .fib-col-title{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+  .frow{display:grid;grid-template-columns:100px 1fr 90px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(19,26,48,0.5)}
+  .frow:last-child{border-bottom:none}
+  .frow.cours{background:rgba(52,211,153,0.07);border-radius:7px;padding:9px 10px;margin:2px -10px;border:1px solid rgba(52,211,153,0.25)}
+  .frow.sup{background:rgba(52,211,153,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(52,211,153,0.18)}
+  .frow.res{background:rgba(56,189,248,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(56,189,248,0.18)}
+  .frow.ath{background:rgba(251,191,36,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(251,191,36,0.18)}
+  .flvl{font-family:'JetBrains Mono',monospace;font-size:11px;color:#6872a8;font-weight:600}
+  .frow.cours .flvl{color:var(--green);font-weight:700}
+  .frow.res .flvl{color:var(--blue)}
+  .frow.sup .flvl{color:var(--green)}
+  .frow.ath .flvl{color:var(--yellow)}
+  .fbw{background:rgba(255,255,255,0.04);border-radius:4px;height:7px}
+  .fb{height:7px;border-radius:4px}
+  .frow.cours .fb{background:var(--green)}
+  .frow.res .fb{background:rgba(56,189,248,0.4)}
+  .frow.sup .fb{background:rgba(52,211,153,0.4)}
+  .frow.ath .fb{background:rgba(251,191,36,0.3)}
+  .fb.n{background:rgba(129,140,248,0.15)}
+  .fp{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:var(--text);text-align:right}
+  .frow.cours .fp{color:var(--green);font-size:.95rem}
+  .frow.res .fp{color:var(--blue)}
+  .frow.sup .fp{color:var(--green)}
+  .frow.ath .fp{color:var(--yellow)}
+  .fnote{margin-top:12px;font-size:12.5px;color:var(--sub);padding:11px 14px;background:rgba(52,211,153,0.05);border-radius:8px;border-left:3px solid rgba(52,211,153,0.35);line-height:1.6}
+
+  /* PERSPECTIVES */
+  .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  .pc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px}
+  .pc h4{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+  .pct{color:var(--yellow)}.pmt{color:var(--green)}.plt{color:var(--blue)}
+  .pc .hor{font-size:10.5px;color:var(--sub);margin-bottom:12px}
+  .pc ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .pc ul li{font-size:13px;color:#6872a8;padding-left:14px;position:relative}
+  .pc ul li::before{content:'›';position:absolute;left:0;font-weight:700;color:var(--green)}
+
+  /* VERDICT */
+  .verdict{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;margin-top:12px;position:relative;overflow:hidden}
+  .verdict::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--blue))}
+  .verdict h3{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:12px}
+  .verdict p{font-size:14px;color:#6872a8;line-height:1.75;margin-bottom:12px}
+  .conclu{background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:16px 20px;margin-top:18px;font-size:13.5px;color:#fde68a;line-height:1.7}
+  .conclu .clabel{color:var(--yellow);display:block;margin-bottom:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  .conclu .cline{display:block;color:var(--heading);margin-bottom:6px;font-size:14px}
+  .sw{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+  .sb{width:72px;height:72px;border-radius:50%;border:3px solid var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(52,211,153,0.08);flex-shrink:0}
+  .sb .sn{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--green);line-height:1}
+  .sb .sl{font-size:9px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
+  .sd{font-size:13.5px;color:var(--sub)}
+  .sd strong{color:var(--heading);display:block;font-size:1rem;margin-bottom:3px}
+
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .tg{background:rgba(52,211,153,0.12);color:var(--green)}
+  .ty{background:rgba(251,191,36,0.12);color:var(--yellow)}
+  .tb{background:rgba(56,189,248,0.12);color:var(--blue)}
+  .tr{background:rgba(248,113,113,0.12);color:var(--red)}
+  .ti{background:rgba(129,140,248,0.12);color:var(--indigo)}
+
+  footer{background:var(--surface);border-top:1px solid var(--border);margin-top:50px;padding:22px;font-size:11.5px;color:#4a5080;line-height:1.65}
+  @media(max-width:700px){
+    h1{font-size:2rem}
+    .kg,.cat-strip,.fin-grid,.fib-cols,.pg{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="badge">🌿 Greentech · Biocontrôle · AXPERA · Koppert · AMM urgence 28/04 · Approbation CE 2025 · 9 pays EU · USA · Brésil</div>
+  <h1>Amoe<span>ba</span></h1>
+  <p class="hero-ct">Analyse CT / MT / LT — <strong>30/04/2026 10h00</strong> · PRT Différé 15min · 09:11</p>
+  <p class="tagline">Greentech industrielle spécialisée dans les solutions microbiologiques naturelles basées sur l'exploitation brevetée d'amibes. Produit phare : AXPERA® (biofongicide · mildiou vigne · biocontrôle). Partenariat mondial avec Koppert (leader biocontrôle). Commission Européenne approbation substance active. Autorisation urgence France 28/04/2026. Tournant commercial 2026.</p>
+
+  <div class="course-line">
+    <span>0,875 €</span>
+    <span class="dn-b">▼ −1,80 %</span>
+    <span style="font-size:.85rem;color:var(--sub);font-family:'Exo 2',sans-serif;font-weight:400">ALMIB · Euronext Growth · PEA-PME · Cap ~90 M€e</span>
+  </div>
+  <div class="hmeta">
+    <span>📅 <strong>30 avril 2026 — 10h00</strong></span>
+    <span>📊 RSI : <strong>45,32</strong> neutre · MACD : <strong>−0,040</strong> légèrement −</span>
+    <span>🔬 <strong>ISIN</strong> FR0011051598 · Chassieu (Lyon), France</span>
+    <span>💹 Consensus Boursorama : 1,65 € (+89%) · 52S : 0,363−1,441 €</span>
+  </div>
+
+  <!-- AUTORISATION URGENCE — 2 jours -->
+  <div class="urg-box">
+    <div>
+      <div class="urg-big">28/04</div>
+      <div class="urg-sub">Autorisat. urgence renouvelée</div>
+    </div>
+    <div class="urg-txt">
+      Il y a 2 jours ! <strong>Amoeba obtient une nouvelle autorisation d'urgence phytosanitaire (120 jours)</strong> pour AXPERA contre le mildiou de la vigne en France. Demandée par l'Institut Français de la Vigne et du Vin (IFV). 2e année consécutive — confirme l'attente forte des viticulteurs dans l'attente de l'<strong>AMM permanente (ANSES en phase conclusive)</strong>.
+    </div>
+  </div>
+
+  <div class="cat-strip">
+    <div class="cs g">
+      <div class="csl">✅ Autorisation urgence FR</div>
+      <div class="csv">28 avr. 2026</div>
+      <div class="css2">120 jours · IFV · Koppert · Mildiou vigne · Campagne 2026</div>
+    </div>
+    <div class="cs y">
+      <div class="csl">⏳ AMM permanente ANSES</div>
+      <div class="csv">Phase conclusive</div>
+      <div class="css2">9 pays EU · Début 2026 attendu · Catalyseur #1</div>
+    </div>
+    <div class="cs r">
+      <div class="csl">⚠️ Capitaux propres négatifs</div>
+      <div class="csv">−5,4 M€</div>
+      <div class="css2">CA nul FY2025 · Soutien Nice & Green fin 2026</div>
+    </div>
+  </div>
+
+  <p class="npc" style="margin-top:14px">⚠️ NPC — Analyse personnelle à titre informatif. Pas un conseil en investissement. Greentech pré-revenus commerciaux = risque élevé. DYOR.</p>
+</header>
+
+<!-- ALERTES -->
+<section>
+  <div class="stitle">Alertes</div>
+
+  <div class="alert ag">
+    <span class="ico">🍇</span>
+    <div><strong>Autorisation urgence AXPERA renouvelée le 28/04/2026 · 120 jours · France · IFV · Koppert · Campagne 2026 activée</strong>
+    Amoeba vient d'obtenir (il y a 2 jours) le renouvellement de l'autorisation de mise sur le marché d'urgence phytosanitaire pour AXPERA contre le mildiou de la vigne en France, pour une durée de 120 jours. Cette autorisation, demandée par l'Institut Français de la Vigne et du Vin (IFV), fait suite à celle obtenue au printemps 2025 — deux années consécutives, signe de la forte attente de la filière. Koppert, partenaire commercial, est pleinement mobilisé pour accompagner les viticulteurs dès cette campagne 2026. Les viticulteurs du Bordelais, de Bourgogne, de Provence et de Champagne avaient confirmé en 2025 l'efficacité sur le terrain avec réduction de l'usage du cuivre.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">🇪🇺</span>
+    <div><strong>Approbation Commission Européenne substance active — Juin 2025 · EFSA rapport positif · 9 pays européens ciblés · AMM ANSES en phase conclusive</strong>
+    En juin 2025, la Commission européenne a accordé l'approbation définitive de la substance active d'AXPERA, après le rapport d'évaluation positif de l'EFSA (efficacité fongicide + profil faible risque santé/environnement). Cette approbation CE est la clé de voûte pour les autorisations nationales dans les 9 pays ciblés. En France, l'ANSES a initié la phase conclusive de l'évaluation — l'AMM permanente est imminente. Les résultats dans les 9 pays étaient attendus au plus tard début 2026.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">🌍</span>
+    <div><strong>Koppert (leader mondial biocontrôle) + Syngenta — Distribution mondiale — Partenaires de premier rang confirmés</strong>
+    Amoeba a signé en juin 2025 un accord de distribution majeur avec Koppert — le leader mondial de la protection biologique des cultures et de la pollinisation. Ce partenariat prend en charge la distribution d'AXPERA à l'échelle mondiale, en s'appuyant sur le réseau commercial de Koppert dans plus de 100 pays. La collaboration avec Syngenta (5e groupe agro mondial) a également été évoquée. Ces partenariats signifient qu'Amoeba n'a pas besoin de construire sa propre force de vente mondiale — Koppert s'en charge.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">🇺🇸</span>
+    <div><strong>USA : homologation AXPERA déjà obtenue en 2025 · Californie en avance · Brésil MAPA décision mi-2026</strong>
+    Amoeba a obtenu l'homologation aux USA en 2025 (US EPA) — marché déjà ouvert. En Californie, l'évaluation toxicologique est finalisée avec succès, ouvrant une autorisation accélérée en 2026. Au Brésil, l'ANVISA a validé l'absence de classification toxicologique d'AXPERA. La décision finale du MAPA (ministère Agriculture Brésil) est attendue mi-2026. Ces marchés en dehors de l'Europe constituent un potentiel commercial additionnel significatif, surtout le Brésil (soja · cultures légumières).</div>
+  </div>
+
+  <div class="alert ar">
+    <span class="ico">🔴</span>
+    <div><strong>CA nul FY2025 · Perte nette −8,3 M€ · Capitaux propres −5,4 M€ · Soutien Nice & Green jusqu'à fin 2026 · Tréso 4,7 M€</strong>
+    Amoeba n'a généré aucun chiffre d'affaires en 2025 — la société est encore en phase de pré-commercialisation. La perte nette est de 8,3 M€. Les capitaux propres sont négatifs à −5,4 M€ (amélioration vs −10,4 M€ en 2024 grâce à l'AK de juillet 2025). La tréso de 4,7 M€ au 31/12/2025 est limitée. La continuité d'exploitation repose sur le soutien financier de Nice & Green (actionnaire de référence, emprunt obligataire 11,4 M€) qui s'est engagé jusqu'à fin 2026. Un premier euro de CA en 2026 changerait fondamentalement la situation.</div>
+  </div>
+
+  <div class="alert ai">
+    <span class="ico">💄</span>
+    <div><strong>Application cosmétique — Ingrédient inscrit INCI · Commercialisation mondiale immédiate (hors Chine) · Deuxième levier de revenus</strong>
+    En parallèle du biocontrôle agricole, Amoeba développe l'application cosmétique de son amibe. L'ingrédient est inscrit sur la liste INCI (nomenclature internationale des ingrédients cosmétiques) — ce qui ouvre immédiatement la commercialisation en Europe et aux USA sans autorisation préalable. C'est un deuxième levier de revenus à horizon court qui ne nécessite pas de parcours réglementaire long. La Chine requiert une homologation locale spécifique.</div>
+  </div>
+</section>
+
+<!-- KPI -->
+<section>
+  <div class="stitle">KPIs Clés — FY2025 + Données Marché 30/04/2026</div>
+  <div class="kg">
+    <div class="kpi"><div class="kl">Cours (diff. 15min)</div><div class="kv">0,875 €</div><div class="kd kdn">▼ −1,80%</div><div class="ks">PRT 09:11 diff. 15min</div></div>
+    <div class="kpi"><div class="kl">RSI(14)</div><div class="kv">45,32</div><div class="kd kn">Neutre</div><div class="ks">Légèrement sous 50</div></div>
+    <div class="kpi"><div class="kl">MACD ZéroLag</div><div class="kv">−0,040</div><div class="kd kdn">Légèrement −</div><div class="ks">À surveiller</div></div>
+    <div class="kpi"><div class="kl">Auth. urgence</div><div class="kv">28/04/2026</div><div class="kd ku">✅ Renouvelée</div><div class="ks">120 jours · IFV · Koppert</div></div>
+    <div class="kpi"><div class="kl">AMM ANSES France</div><div class="kv">Imminente</div><div class="kd kw">Phase conclusive</div><div class="ks">9 pays EU ciblés</div></div>
+    <div class="kpi"><div class="kl">USA homologation</div><div class="kv">2025 ✅</div><div class="kd ku">Déjà obtenue</div><div class="ks">Californie accélérée</div></div>
+    <div class="kpi"><div class="kl">CA FY2025</div><div class="kv">0 €</div><div class="kd kdn">Pré-commercial</div><div class="ks">Premier CA attendu 2026</div></div>
+    <div class="kpi"><div class="kl">Perte nette 2025</div><div class="kv">−8,3 M€</div><div class="kd kdn">Améliore vs 2024</div><div class="ks">vs −10,4 M€ CP fin 2024</div></div>
+    <div class="kpi"><div class="kl">Tréso 31/12/2025</div><div class="kv">4,7 M€</div><div class="kd kdn">⚠️ Limitée</div><div class="ks">Nice & Green soutien fin 2026</div></div>
+    <div class="kpi"><div class="kl">Fib LT 38,2%</div><div class="kv">0,775 €</div><div class="kd ku">✅ Cours au-dessus</div><div class="ks">Support LT</div></div>
+    <div class="kpi"><div class="kl">Fib LT 50%</div><div class="kv">0,902 €</div><div class="kd ki">→ Résistance CT</div><div class="ks">+3,1% depuis cours</div></div>
+    <div class="kpi"><div class="kl">Consensus</div><div class="kv">1,65 €</div><div class="kd ku">+89% upside</div><div class="ks">Boursorama</div></div>
+  </div>
+</section>
+
+<!-- FY2025 FINANCES -->
+<section>
+  <div class="stitle">Résultats FY2025 — Publiés 23/02/2026 · Pré-Commercialisation</div>
+  <div class="fin-box">
+    <h3 style="color:var(--heading);font-size:1rem;font-weight:700;margin-bottom:6px">📊 FY2025 — Tournant commercial 2026 · CA encore nul · Avancées réglementaires majeures</h3>
+    <p style="color:#fde68a;font-size:13px;margin-bottom:4px">L'exercice 2025 a été une intense préparation au lancement commercial. L'exercice 2026 marque le vrai tournant.</p>
+    <div class="fin-grid">
+      <div class="fk">
+        <div class="fkl">CA FY2025</div>
+        <div class="fkv r">0 €</div>
+        <div class="fks">Pré-commercial · Premier CA 2026</div>
+      </div>
+      <div class="fk">
+        <div class="fkl">Perte nette</div>
+        <div class="fkv r">−8,3 M€</div>
+        <div class="fks">vs −10,4 M€ CP négatifs 2024</div>
+      </div>
+      <div class="fk">
+        <div class="fkl">Trésorerie 31/12</div>
+        <div class="fkv y">4,7 M€</div>
+        <div class="fks">vs 0,5 M€ fin 2024 · AK juil. 2025</div>
+      </div>
+      <div class="fk">
+        <div class="fkl">Capitaux propres</div>
+        <div class="fkv r">−5,4 M€</div>
+        <div class="fks">Amélioration vs −10,4 M€</div>
+      </div>
+    </div>
+    <div style="background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.18);border-radius:8px;padding:12px 16px;font-size:13px;color:#fde68a;line-height:1.6">
+      ⚠️ <strong>Lecture des comptes :</strong> La situation financière est fragile — capitaux propres négatifs, CA nul, soutien Nice & Green jusqu'à fin 2026. Mais la trajectoire est celle d'une société en pré-lancement commercial : les dépenses de déploiement industriel (+1,1 M€) et de marketing (+216 k€) montrent une préparation active. L'AK de juillet 2025 (14 M€ dont 5 M€ compensation de créance) a significativement amélioré la tréso. Les premières ventes AXPERA en 2026 sont le déclencheur attendu de la viabilité financière.
+    </div>
+  </div>
+</section>
+
+<!-- STATUT RÉGLEMENTAIRE PAR MARCHÉ -->
+<section>
+  <div class="stitle">Statut Réglementaire AXPERA par Marché — Au 30/04/2026</div>
+  <div class="dt">
+    <table>
+      <thead><tr><th>Marché</th><th>Statut substance active</th><th>Statut produit AXPERA</th><th>Échéance AMM</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--heading)">🇫🇷 France</strong></td>
+          <td><span class="tag tg">CE approuvée juin 2025</span></td>
+          <td><span class="tag ty">ANSES phase conclusive</span></td>
+          <td style="color:var(--yellow)"><strong>Imminente 2026</strong></td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--heading)">🇪🇺 Europe (8 pays)</strong></td>
+          <td><span class="tag tg">CE approuvée juin 2025</span></td>
+          <td><span class="tag ty">Dossiers déposés</span></td>
+          <td style="color:var(--yellow)">Résultats attendus 2026</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--heading)">🇺🇸 USA + Californie</strong></td>
+          <td><span class="tag tg">US EPA ✅ obtenu 2025</span></td>
+          <td><span class="tag tg">Homologation obtenue 2025</span></td>
+          <td style="color:var(--green)"><strong>Commercialisation possible</strong></td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--heading)">🇨🇦 Californie</strong></td>
+          <td><span class="tag tg">Éval. toxicologique ✅</span></td>
+          <td><span class="tag ty">Autorisation accélérée</span></td>
+          <td style="color:var(--yellow)">2026 (avancé vs prévu)</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--heading)">🇧🇷 Brésil</strong></td>
+          <td><span class="tag ty">ANVISA validé · IBAMA études</span></td>
+          <td><span class="tag ty">MAPA décision finale</span></td>
+          <td style="color:var(--yellow)">Mi-2026 · Soja + légumes</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--heading)">🌍 Cosmétique mondiale</strong></td>
+          <td><span class="tag tg">INCI inscrit</span></td>
+          <td><span class="tag tg">Commercialisation ouverte</span></td>
+          <td style="color:var(--green)">Hors Chine · Immédiat</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FIBONACCI -->
+<section>
+  <div class="stitle">Analyse Technique — Double Fibonacci (1S · PRT)</div>
+  <div class="fw">
+    <h3>Cours 0,875 € au-dessus du 38,2% Fib LT (0,775€) et sous le 50% LT (0,902€) · RSI 45 neutre</h3>
+    <p>Le cours est dans une zone intermédiaire saine. Au-dessus du Golden Ratio inverse (38,2% Fib LT) et juste sous le 50% LT — niveau de consolidation. RSI 45 = neutre, pas de signal technique fort dans un sens.</p>
+
+    <div class="fib-cols">
+      <div>
+        <div class="fib-col-title">🔷 Fib LT (0,363€ = 0% → ~1,5€ = 100%)</div>
+        <div class="frow ath"><div class="flvl">100% Cible LT</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(251,191,36,0.3)"></div></div><div class="fp">~1,50 €</div></div>
+        <div class="frow res"><div class="flvl">61,8% Golden Ratio</div><div class="fbw"><div class="fb" style="width:61.8%;background:rgba(56,189,248,0.3)"></div></div><div class="fp">1,029 € ← cible MT</div></div>
+        <div class="frow res"><div class="flvl">50% Résistance</div><div class="fbw"><div class="fb" style="width:50%;background:rgba(56,189,248,0.35)"></div></div><div class="fp">0,902 € ← résistance CT</div></div>
+        <div class="frow cours"><div class="flvl">↑ Cours actuel</div><div class="fbw"><div class="fb" style="width:44.6%"></div></div><div class="fp">0,875 € ←</div></div>
+        <div class="frow sup"><div class="flvl">38,2% Support LT</div><div class="fbw"><div class="fb" style="width:38.2%;background:rgba(52,211,153,0.4)"></div></div><div class="fp">0,775 € ← support LT</div></div>
+        <div class="frow"><div class="flvl">23,6%</div><div class="fbw"><div class="fb n" style="width:23.6%"></div></div><div class="fp">0,617 €</div></div>
+        <div class="frow"><div class="flvl">0% Base</div><div class="fbw"><div class="fb n" style="width:1%"></div></div><div class="fp">0,363 €</div></div>
+        <div class="fnote" style="font-size:11.5px;margin-top:8px"><strong style="color:var(--green)">Support LT clé : 0,775 €</strong> (38,2% Fib). <strong style="color:var(--blue)">Résistance CT : 0,902 €</strong> (50% Fib = +3,1%) → Golden Ratio LT 1,029 € (+18%).</div>
+      </div>
+      <div>
+        <div class="fib-col-title">🔶 Fib CT (0,773€ = 0% → 1,441€ = 100%)</div>
+        <div class="frow ath"><div class="flvl">100% ATH récent</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(251,191,36,0.3)"></div></div><div class="fp">1,441 €</div></div>
+        <div class="frow res"><div class="flvl">61,8% Golden CT</div><div class="fbw"><div class="fb" style="width:61.8%;background:rgba(56,189,248,0.3)"></div></div><div class="fp">1,186 € ← cible MT</div></div>
+        <div class="frow res"><div class="flvl">50%</div><div class="fbw"><div class="fb" style="width:50%;background:rgba(56,189,248,0.25)"></div></div><div class="fp">1,107 €</div></div>
+        <div class="frow res"><div class="flvl">38,2%</div><div class="fbw"><div class="fb" style="width:38.2%;background:rgba(56,189,248,0.2)"></div></div><div class="fp">1,028 €</div></div>
+        <div class="frow res"><div class="flvl">23,6%</div><div class="fbw"><div class="fb" style="width:23.6%;background:rgba(56,189,248,0.35)"></div></div><div class="fp">0,930 €</div></div>
+        <div class="frow cours"><div class="flvl">↑ Cours</div><div class="fbw"><div class="fb" style="width:15%"></div></div><div class="fp">0,875 € ← près base CT</div></div>
+        <div class="frow sup"><div class="flvl">0% Base CT</div><div class="fbw"><div class="fb" style="width:1%;background:rgba(52,211,153,0.3)"></div></div><div class="fp">0,773 € ← plancher CT</div></div>
+        <div class="fnote" style="font-size:11.5px;margin-top:8px"><strong style="color:var(--green)">Plancher CT : 0,773 €</strong> — support absolu. Cours proche de la base CT → potentiel de rebond vers 23,6% CT (0,930 €) puis 38,2% CT (1,028 €).</div>
+      </div>
+    </div>
+    <div style="background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.2);border-radius:8px;padding:12px 16px;margin-top:14px;font-size:13px;color:#fde68a;line-height:1.6">
+      📊 <strong>Résumé niveaux :</strong><br>
+      <strong style="color:var(--green)">Supports</strong> : 0,795 € (horizontal PRT) · 0,775 € (38,2% Fib LT) · 0,773 € (plancher CT)<br>
+      <strong style="color:var(--blue)">Résistances / Cibles</strong> : 0,902 € (50% Fib LT · +3,1%) · 0,963 € (horizontal PRT) · 1,029 € (Golden Ratio LT) · 1,081 € (PRT) · 1,112 € (PRT) · 1,186 € (Golden Ratio CT)
+    </div>
+  </div>
+</section>
+
+<!-- PERSPECTIVES -->
+<section>
+  <div class="stitle">Perspectives Court / Moyen / Long Terme</div>
+  <div class="pg">
+    <div class="pc">
+      <h4 class="pct">Court Terme</h4>
+      <div class="hor">1–8 semaines</div>
+      <ul>
+        <li>Autorisation urgence 28/04 en cours · Koppert actif</li>
+        <li>AMM ANSES France imminente · Catalyseur #1</li>
+        <li>Résistance CT : 0,902 € (50% Fib LT)</li>
+        <li>Support : 0,795 € (PRT) · 0,773 €</li>
+        <li>RSI 45 · MACD − · Pas de signal fort</li>
+        <li>Faible liquidité Euronext Growth</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <h4 class="pmt">Moyen Terme</h4>
+      <div class="hor">3–9 mois</div>
+      <ul>
+        <li>AMM permanentes 9 pays EU · Début ventes</li>
+        <li>Brésil MAPA : décision mi-2026</li>
+        <li>Premiers revenus commerciaux AXPERA</li>
+        <li>Application cosmétique : premiers contrats</li>
+        <li>Cibles : 1,029 € (Golden Ratio LT) → 1,186 €</li>
+        <li>Capgemini · Syngenta · coopérations technos</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <h4 class="plt">Long Terme</h4>
+      <div class="hor">1–3 ans</div>
+      <ul>
+        <li>Koppert : déploiement mondial AXPERA</li>
+        <li>USA commercialisation pleine · Californie</li>
+        <li>Soja Brésil : marché massif</li>
+        <li>Cosmétique : scaling sans homologation EU/USA</li>
+        <li>Consensus : 1,65 € (+89%) · Fib 100% : 1,50 €</li>
+        <li>⚠️ Levée de fonds nécessaire post fin 2026</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VERDICT -->
+<section>
+  <div class="stitle">Mon Avis Personnel</div>
+  <div class="verdict">
+    <div class="sw">
+      <div class="sb">
+        <div class="sn">6</div>
+        <div class="sl">/10</div>
+      </div>
+      <div class="sd">
+        <strong>Dossier greentech en phase de bascule commerciale · AXPERA sur le point d'obtenir ses AMM permanentes · Koppert = distribution mondiale garantie · Situation financière fragile mais soutenue · AMM ANSES = catalyseur #1</strong>
+      </div>
+    </div>
+
+    <h3>2026 : l'année du premier euro de chiffre d'affaires :</h3>
+    <p>Amoeba est une société en train de basculer d'une phase de R&D/réglementaire vers la commercialisation réelle. Les jalons de 2025 ont été remarquables : approbation de la Commission européenne, 2e autorisation d'urgence en France demandée par la filière elle-même, homologation USA, partenariat Koppert signé, retour positif des viticulteurs. L'ensemble du puzzle réglementaire est en train de se compléter. L'AMM permanente de l'ANSES en France est en "phase conclusive" — elle pourrait tomber à tout moment et constitue le catalyseur de cours numéro 1. L'obtention des AMM dans les 9 pays européens ciblés déclencherait le début des ventes commerciales via Koppert. La cosmétique constitue un deuxième levier de revenus à horizon très court (ingrédient INCI inscrit = vente possible immédiatement en Europe et aux USA sans homologation supplémentaire).</p>
+
+    <h3 style="margin-top:14px">Les risques réels :</h3>
+    <p>La situation financière reste la préoccupation principale : capitaux propres négatifs (−5,4 M€), tréso limitée (4,7 M€), soutien Nice & Green jusqu'à fin 2026 seulement. Si les premières ventes AXPERA arrivent dans les délais prévus (2026), le financement peut tenir. Si les AMM prennent du retard ou si les volumes commerciaux déçoivent, une nouvelle levée de fonds sera inévitable — dilutive dans un contexte déjà chargé (plusieurs AK en 2024-2025). Le risque de retard réglementaire est également présent : l'US EPA avait déjà retardé la décision d'autorisation en raison des restrictions budgétaires de la nouvelle administration américaine.</p>
+
+    <div class="conclu">
+      <span class="clabel">⚡ Niveaux Techniques & Catalyseurs</span>
+      <span class="cline">COURS : 0,875 € · SUPPORTS : 0,795 € (PRT) · 0,775 € (38,2% Fib LT) · 0,773 € (base CT)</span>
+      <span class="cline">RÉSISTANCES / CIBLES : 0,902 € (50% Fib LT · +3,1%) · 0,963 € (PRT) · 1,029 € (Golden Ratio LT · +18%)</span>
+      <span style="color:#fde68a">
+        ✅ <strong style="color:var(--green)">Autorisation urgence 28/04</strong> : Vignobles France · IFV · Koppert · Campagne 2026 activée<br>
+        🔴 <strong style="color:var(--red)">Catalyseur #1 IMMINENT</strong> : AMM permanente ANSES France · Phase conclusive → peut tomber à tout moment<br>
+        📅 <strong style="color:var(--yellow)">Mi-2026</strong> : Brésil MAPA décision finale · Soja + cultures légumières<br>
+        📅 <strong style="color:var(--yellow)">2026</strong> : AMM 9 pays EU · Premiers revenus commerciaux AXPERA<br>
+        💄 <strong style="color:var(--yellow)">Cosmétique</strong> : INCI inscrit → revenus immédiats EU + USA sans homologation<br>
+        ⚠️ Capitaux propres − · Soutien Nice & Green fin 2026 seulement · Levée potentielle 2027
+      </span>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div style="max-width:980px;margin:0 auto;padding:0 20px">
+    <strong style="color:#6872a8;font-size:12px">Sources documentées et vérifiées :</strong><br>
+    Graphique ProRealTime 1S ALMIB (30/04/2026 09:11, Diff. 15min) · RSI 45,32 · MACD −0,040 · Cours 0,875€ (−1,80%) · 52S : 0,363-1,441€ · Fib LT : 0,363€ (0%) → ~1,5€ (100%) · 38,2%=0,775€ · 50%=0,902€ · 61,8%=1,029€ · Fib CT : 0,773€ (0%) → 1,441€ (100%) · 23,6%=0,930€ · 38,2%=1,028€ · 61,8%=1,186€ · Consensus Boursorama 1,65€ ·
+    <strong>Autorisation urgence 28/04/2026 :</strong> AXPERA 120 jours vignobles France · demandée par IFV · 2e année consécutive · avec Koppert · AMM permanente ANSES phase conclusive (webdisclosure.com, 28/04/2026) ·
+    <strong>FY2025 (23/02/2026) :</strong> CA 0€ · Perte nette −8,3 M€ · Tréso 4,7 M€ (vs 0,5 M€ fin 2024) · CP −5,4 M€ (vs −10,4 M€) · Dette Nice & Green 11,4 M€ · AK juillet 2025 : 14 M€ (dont 5 M€ compensation créance) · Soutien Nice & Green fin 2026 (actusnews.com, 23/02/2026) ·
+    <strong>Approbation réglementaire :</strong> Commission Européenne substance active juin 2025 · EFSA rapport positif (boursorama.com, 9/10/2025) · USA EPA homologation 2025 · Californie éval. toxicologique ✅ (amoeba-nature.com, 2/10/2025) · Brésil : ANVISA validé · IBAMA études complémentaires · MAPA décision mi-2026 (ibid.) ·
+    Koppert partenariat distribution mondial signé juin 2025 · Syngenta collaboration · Cosmétique INCI inscrit · ISIN FR0011051598 · Chassieu (Lyon) · Bpifrance Excellence · Capgemini Brésil
+    <br><br>
+    <span style="color:#3a4060">Analyse réalisée le <strong style="color:#4a5080">30 avril 2026 à 10h00</strong> · NPC — Pas un conseil en investissement · DYOR · Greentech pré-revenus commerciaux = risque élevé · Performances passées ne préjugent pas des performances futures.</span>
+  </div>
+</footer>
+
+</body>
+</html>
